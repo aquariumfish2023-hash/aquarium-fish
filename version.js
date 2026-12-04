@@ -8,9 +8,9 @@
 
   const APP_RELEASE = Object.freeze({
     name: "Aquarium Fish",
-    version: "1.1.0",
+    version: "1.2.0",
     date: "2026-12-04",
-    status: "Modo comercial y administración protegida",
+    status: "Premium Edition — rediseño visual integral",
     platform: "Aplicación web progresiva (PWA)",
     changes: [
       "Código principal reorganizado en módulos para facilitar el mantenimiento.",
@@ -25,7 +25,10 @@
       "Al iniciar sesión se abre directamente el cotizador para agilizar la atención al cliente.",
       "El panel y los módulos administrativos solicitan un PIN configurado por dispositivo.",
       "El acceso administrativo se mantiene desbloqueado durante la sesión actual del navegador.",
-      "No se modifican las reglas, documentos ni datos existentes de Firebase."
+      "No se modifican las reglas, documentos ni datos existentes de Firebase.",
+      "Nueva identidad visual Premium: blanco, turquesa, tarjetas refinadas y navegación consistente.",
+      "Mejoras de legibilidad, jerarquía visual, formularios, botones, listas y ventanas modales.",
+      "Diseño adaptable para PC, tablet y celular; se conserva la lógica y las funciones existentes."
     ]
   });
 

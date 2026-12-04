@@ -1,9 +1,10 @@
-const CACHE='aquarium-fish-v30';
+const CACHE='aquarium-fish-v31';
 const ASSETS=[
   './',
   './index.html',
   './version.js',
   './style.css',
+  './premium-theme.css',
   './js/00-core.js',
   './js/01-dashboard-reports.js',
   './js/02-sales-receipts.js',

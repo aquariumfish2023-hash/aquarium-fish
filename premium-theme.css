@@ -1,0 +1,155 @@
+/* =========================================================
+   AQUARIUM FISH 1.2.0 — PREMIUM EDITION
+   Capa visual únicamente: no altera lógica, datos ni Firebase.
+   ========================================================= */
+:root{
+  --af-primary:#087f86;
+  --af-primary-dark:#066a70;
+  --af-primary-soft:#e8f7f6;
+  --af-accent:#18a6a2;
+  --af-bg:#f5f8f9;
+  --af-card:#fff;
+  --af-text:#17272b;
+  --af-muted:#687b80;
+  --af-border:#e3ecee;
+  --af-shadow:0 8px 26px rgba(24,57,63,.065);
+  --af-shadow-hover:0 12px 30px rgba(24,57,63,.10);
+  --af-radius:18px;
+}
+html{background:var(--af-bg);scroll-behavior:smooth}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--af-bg);color:var(--af-text);-webkit-font-smoothing:antialiased}
+body:not(.portada-mode){padding-bottom:100px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(24,166,162,.22);outline-offset:2px}
+header{height:70px;background:rgba(255,255,255,.96);color:var(--af-text);padding:0 clamp(14px,3vw,34px);border-bottom:1px solid var(--af-border);box-shadow:0 3px 18px rgba(20,55,60,.045);backdrop-filter:blur(14px)}
+header .brand img{width:40px;height:40px}header .brand strong{font-size:17px;letter-spacing:-.025em;color:#087f86}header .brand small{color:var(--af-muted);opacity:1}
+#syncBadge{border-radius:999px;padding:7px 11px;font-size:11px;font-weight:750}
+#authUserEmail{color:var(--af-muted)!important}
+#logoutBtn,#installBtn{border:1px solid var(--af-border);background:#fff;color:var(--af-text);border-radius:11px;padding:9px 13px;font-weight:700}
+main{width:100%;max-width:1320px;margin:0 auto}
+.screen{padding:clamp(16px,2.6vw,30px)}
+.screen>h1,.section-head h1{font-size:clamp(24px,3vw,31px);letter-spacing:-.04em;font-weight:780;color:#17272b}
+h1,h2,h3{letter-spacing:-.025em}
+h2{font-size:18px;font-weight:750}
+.page-kicker,.dashboard-kicker{color:var(--af-primary);font-size:10px;font-weight:850;letter-spacing:.14em}
+.page-subtitle{color:var(--af-muted);font-size:13px;margin-top:-7px}
+.panel,.card,.item,.stageb-product-card,.date-group,.availability-panel{background:var(--af-card);border:1px solid var(--af-border);border-radius:var(--af-radius);box-shadow:var(--af-shadow)}
+.panel{padding:clamp(15px,2vw,21px);margin-top:16px}
+.card{padding:17px}
+.item{padding:15px;align-items:center}
+.primary{background:linear-gradient(135deg,#0b9296,#087f86);color:#fff;border:1px solid #087f86;border-radius:12px;padding:11px 16px;font-weight:750;box-shadow:0 5px 13px rgba(8,127,134,.15)}
+.primary:hover{background:linear-gradient(135deg,#087f86,#066a70);box-shadow:0 8px 18px rgba(8,127,134,.20);transform:translateY(-1px)}
+.primary:active{transform:translateY(0)}
+.ghost,.data-actions button,.form-actions button,.quote-row button,.stageb-product-actions button,.stageb-sale-side button{border:1px solid var(--af-border);background:#fff;color:#33474b;border-radius:11px;padding:10px 13px;font-weight:680}
+.ghost:hover,.data-actions button:hover,.form-actions button:hover,.quote-row button:hover{background:#f2fbfa;border-color:#b9dcda}
+.search,input,select,textarea{width:100%;border:1px solid #dce7e9;border-radius:12px;background:#fff;color:var(--af-text);padding:12px 14px;box-shadow:0 1px 2px rgba(15,40,45,.02);margin-bottom:10px}
+.search::placeholder,input::placeholder,textarea::placeholder{color:#9aa9ac}
+.search:focus,input:focus,select:focus,textarea:focus{border-color:#69b9b5;box-shadow:0 0 0 4px rgba(24,166,162,.10);outline:none}
+label{color:#3c5054;font-size:13px;font-weight:720}
+.muted,.card small,.card span{color:var(--af-muted)}
+.badge,.stageb-status{border-radius:999px;background:var(--af-primary-soft);color:#08777b;font-weight:750;padding:6px 10px}
+.empty{border:1px dashed #cbdcde;background:#fbfdfd;border-radius:15px;padding:28px;color:var(--af-muted)}
+.list{gap:11px}
+.data-actions,.form-actions{gap:9px}
+.section-head{align-items:center;margin-bottom:17px}
+.section-head>div{min-width:0}
+.inventory-head-actions{align-items:center}
+
+/* Inicio administrativo */
+.dashboard-screen{max-width:1240px}
+.dashboard-hero{align-items:center;margin-bottom:20px}
+.dashboard-hero h1{font-size:32px;letter-spacing:-.045em}
+.dashboard-hero p{color:var(--af-muted);font-size:14px}
+.dashboard-date{background:#fff;border:1px solid var(--af-border);border-radius:999px;color:#527075;padding:10px 14px}
+.dashboard-kpis{gap:13px}
+.dashboard-kpis .card{border-radius:17px;min-height:116px;padding:17px;transition:transform .16s ease,box-shadow .16s ease}
+.dashboard-kpis .card:hover{transform:translateY(-2px);box-shadow:var(--af-shadow-hover)}
+.dashboard-kpis .card span{font-size:12px;font-weight:700}
+.dashboard-kpis .card b{font-size:23px;font-weight:800;letter-spacing:-.035em;color:#142b30}
+.dash-main-card{background:linear-gradient(145deg,#e8f8f7,#fff 75%);border-color:#d7efed}
+.dashboard-period-card{border-radius:17px;padding:18px}
+.dashboard-grid{gap:16px}
+.dashboard-chart-panel,.dashboard-status-panel{border-radius:18px}
+.dashboard-insight{border-radius:13px}
+.quick-actions-grid button{border:1px solid var(--af-border);background:#fff;border-radius:12px;padding:12px;font-weight:700;color:#34494d}
+
+/* Cotizador y listas dinámicas */
+#cotizador .panel,#cotizador .card,#cotizador .quote-row{border-radius:15px}
+#cotizador .quote-row{padding:13px 0!important;border-bottom:1px solid #edf2f3!important}
+#cotizador .quote-row>div:first-child b{color:#18383c}
+#cotizador .quote-row button{font-size:12px;padding:8px 10px}
+#cotizador details{border:1px solid var(--af-border);border-radius:16px;background:#fff;padding:13px 15px;margin:13px 0;box-shadow:0 4px 15px rgba(24,57,63,.035)}
+#cotizador details>summary{font-weight:760;color:#28484c;padding:5px 0;cursor:pointer}
+#cotizador details[open]>summary{margin-bottom:10px}
+#cotizador textarea{min-height:82px}
+#cotizador .badge{white-space:normal}
+#cotizador button:not(.primary){border-radius:11px}
+
+/* Inventario, ventas y movimientos */
+.stageb-product-card,.stageb-date-group{border-radius:16px;overflow:hidden}
+.stageb-product-main{padding:16px}
+.stageb-product-title-row b{font-size:15px;color:#1b373b}
+.stageb-product-metrics span{background:#f4f9f9;border:1px solid #edf3f3}
+.stageb-product-actions{background:#fcfefe}
+.stageb-sales-kpi span{border-radius:14px;border-color:var(--af-border);box-shadow:none}
+.stageb-sale-card{padding:15px 16px}
+.stageb-sale-side button{border-radius:10px}
+.date-group{overflow:hidden}
+.date-group-head{background:#f7fbfb}
+
+/* Modales y formularios */
+.modal{backdrop-filter:blur(4px);background:rgba(12,34,39,.42)}
+.modal-box{border:1px solid rgba(255,255,255,.6);border-radius:22px;box-shadow:0 22px 65px rgba(9,35,40,.22);padding:22px}
+.modal-head{margin-bottom:12px}
+.modal-head h2{font-size:19px}
+.modal-head button{background:#f1f7f7;color:#486064;border:1px solid var(--af-border)}
+.auth-gate{background:linear-gradient(145deg,#e9f7f6 0%,#f7fafb 48%,#fff 100%);backdrop-filter:blur(10px)}
+.auth-card{border:1px solid #e1eeee;border-radius:24px;padding:30px;box-shadow:0 22px 65px rgba(20,65,70,.12)}
+.auth-card h1{font-size:27px;letter-spacing:-.04em}
+.auth-card .auth-brand strong{color:var(--af-primary)}
+.auth-card input{border-radius:12px}
+.auth-card .primary{width:100%;min-height:46px}
+
+/* Navegación persistente */
+nav{left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 28px));max-width:760px;min-height:76px;height:auto;bottom:12px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));border:1px solid rgba(220,234,235,.95);border-radius:20px;background:rgba(255,255,255,.94);box-shadow:0 12px 36px rgba(20,55,60,.13);backdrop-filter:blur(16px);gap:7px}
+nav button{border-radius:14px;color:#718287;font-size:20px;min-height:56px}
+nav button span{font-size:10px;font-weight:700;color:inherit}
+nav button.active{background:#e8f7f6;color:#087f86}
+nav button.active:before{display:none}
+
+/* Evitar efectos visuales no deseados en pantalla de portada */
+body.portada-mode{background:#020f22}
+body.portada-mode nav{display:none!important}
+
+@media(min-width:900px){main{max-width:1320px}.screen{padding-left:30px;padding-right:30px}.dashboard-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:699px){
+  body:not(.portada-mode){padding-bottom:108px}
+  header{height:62px;padding:0 12px}
+  header .brand img{width:35px;height:35px}
+  header .brand strong{font-size:15px}
+  #syncBadge{font-size:9px;padding:6px 8px}
+  #logoutBtn{font-size:11px;padding:8px 10px}
+  .screen{padding:17px 13px}
+  .section-head{align-items:flex-start;gap:10px}
+  .section-head h1{font-size:24px}
+  .dashboard-hero{align-items:flex-start;flex-direction:column;gap:9px}
+  .dashboard-hero h1{font-size:27px}
+  .dashboard-date{font-size:11px}
+  .dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .dashboard-kpis .card{min-height:98px;padding:13px;border-radius:15px}
+  .dashboard-kpis .card b{font-size:19px}
+  .dashboard-grid{grid-template-columns:1fr;gap:10px}
+  .dashboard-period-grid{grid-template-columns:1fr;gap:10px}
+  .panel{padding:14px;border-radius:16px}
+  .card{padding:13px}
+  .modal{align-items:flex-end}
+  .modal-box{border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92dvh}
+  nav{bottom:8px;width:calc(100% - 20px);min-height:70px;border-radius:18px;padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
+  nav button{min-height:54px}
+  .quote-row{gap:9px!important}
+  .quote-row>div:last-child{gap:6px!important}
+  .quote-row button{min-height:39px}
+  .stageb-product-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
