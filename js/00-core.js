@@ -309,6 +309,12 @@ function show(tab) {
 
   }
 
+  // El cotizador se reconstruye al entrar para usar los productos y
+  // cotizaciones que ya hayan llegado desde el almacenamiento/Firebase.
+  if(tab === "cotizador" && typeof renderCotizador === "function"){
+    renderCotizador();
+  }
+
   // La portada funciona como presentación para clientes:
   // mientras está activa no mostramos datos del negocio ni navegación.
   const isPortada = tab === "portada";

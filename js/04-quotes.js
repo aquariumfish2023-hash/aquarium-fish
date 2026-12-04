@@ -1128,7 +1128,7 @@ function renderCotizador(){
     </div>
 
     <div class="panel" style="padding:0 12px;">
-      <details>
+      <details open>
         <summary style="cursor:pointer;font-weight:700;padding:12px 0;">📋 Cotizaciones guardadas <span class="muted">· ${Array.isArray(db.quotes) ? db.quotes.length : 0}</span></summary>
         <div id="quotesList" style="padding-bottom:12px;"></div>
       </details>

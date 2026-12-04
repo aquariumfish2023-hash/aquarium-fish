@@ -375,6 +375,15 @@ function renderSales(){
     if(salesPaymentFilter!=="Todos" && String(sale.pay||"")!==salesPaymentFilter) return false;
     if(!salesPeriodMatch(sale)) return false;
     return true;
+  }).slice().sort((a,b)=>{
+    const dateA=parseLocalDate(a.date);
+    const dateB=parseLocalDate(b.date);
+    const timeA=dateA ? dateA.getTime() : 0;
+    const timeB=dateB ? dateB.getTime() : 0;
+    if(timeA!==timeB) return timeB-timeA;
+    // Si dos ventas tienen la misma fecha/hora o son antiguas sin hora,
+    // prioriza la que aparece después en el registro original.
+    return sales.indexOf(b)-sales.indexOf(a);
   });
 
   const controls=document.getElementById("salesControls");
@@ -398,9 +407,14 @@ function renderSales(){
 
   const groups={};
   filtered.forEach(s=>{const key=dateKey(s.date);(groups[key] ||= []).push(s);});
-  const keys=Object.keys(groups).sort((a,b)=>b.localeCompare(a));
+  const keys=Object.keys(groups).sort((a,b)=>{
+    const dateA=parseLocalDate(groups[a][0]?.date);
+    const dateB=parseLocalDate(groups[b][0]?.date);
+    return (dateB?.getTime()||0)-(dateA?.getTime()||0);
+  });
   list.innerHTML=keys.map((key,gi)=>{
-    const group=groups[key].slice().reverse();
+    // filtered ya viene ordenado de más reciente a más antigua.
+    const group=groups[key];
     const groupTotal=group.reduce((sum,s)=>sum+(+s.total||0),0);
     return `<div class="date-group stageb-date-group">
       <button class="date-group-head" type="button" onclick="toggleDateGroup(this)"><span><b>${esc(dateLabel(key))}</b><small>${group.length} ${group.length===1?"venta":"ventas"} · ${money(groupTotal)}</small></span><span class="date-chevron">${gi===0?"▲":"▼"}</span></button>
