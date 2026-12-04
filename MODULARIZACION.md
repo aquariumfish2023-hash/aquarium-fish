@@ -40,3 +40,10 @@ Los archivos de `js/` se cargan como scripts clásicos y en este orden:
 
 ## Alcance de las pruebas
 Estas son verificaciones estáticas del código y de la estructura del paquete. Antes de reemplazar la versión publicada, probar inicio de sesión, sincronización, inventario, ventas, cotizaciones, caja, respaldos y uso sin conexión en el navegador.
+
+
+## Control de versión (lanzamiento 1.0.0)
+- `version.js` centraliza versión visible, fecha, estado, plataforma y novedades del lanzamiento.
+- El panel "Información de la aplicación" aparece en la sección "Más", debajo del Centro de sincronización.
+- En cada lanzamiento futuro, actualizar `version.js` y aumentar por separado el identificador `CACHE` en `sw.js`.
+- La versión de caché actual es `aquarium-fish-v27`; no representa el número comercial de versión.

@@ -488,6 +488,27 @@
     <p id="syncCenterMessage" class="muted sync-center-message">Tus datos se guardan en este dispositivo y, cuando hay conexión, también en Firebase.</p>
   </div>
 
+  <section id="appInfoPanel" class="panel app-info-panel" aria-labelledby="appInfoTitle" style="margin-top:14px;">
+    <div class="app-info-head">
+      <div>
+        <span class="page-kicker">DETALLES DEL SISTEMA</span>
+        <h2 id="appInfoTitle" style="margin:4px 0 2px;">ℹ️ Información de la aplicación</h2>
+        <p class="muted" style="margin:0;">Identificación de la versión instalada y sus novedades.</p>
+      </div>
+      <span id="appInfoStatus" class="app-info-status">Cargando...</span>
+    </div>
+    <div class="app-info-grid">
+      <div class="app-info-item"><span>Versión instalada</span><b id="appInfoVersion">—</b></div>
+      <div class="app-info-item"><span>Última actualización</span><b id="appInfoDate">—</b></div>
+      <div class="app-info-item"><span>Plataforma</span><b id="appInfoPlatform">—</b></div>
+    </div>
+    <div class="app-info-changes">
+      <b>Últimos cambios</b>
+      <ul id="appInfoChanges"><li>Consultando información...</li></ul>
+    </div>
+    <p class="muted app-info-foot">La versión identifica las mejoras de la aplicación. La caché se controla por separado para facilitar las actualizaciones en tus dispositivos.</p>
+  </section>
+
   <div class="panel" style="margin-top:14px;">
     <b>💡 Accesos rápidos</b>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
@@ -760,7 +781,7 @@ const firebaseConfig = {
 </script>
 
 <!-- =====================================================
-     APP.JS
+     MÓDULOS PRINCIPALES
 ===================================================== -->
 
 <script src="js/00-core.js"></script>
@@ -772,6 +793,7 @@ const firebaseConfig = {
 <script src="js/06-cash.js"></script>
 <script src="js/07-tools-backups-startup.js"></script>
 <script src="js/08-availability-inventory.js"></script>
+<script src="version.js"></script>
 
 <!-- =====================================================
      SINCRONIZACIÓN FIREBASE

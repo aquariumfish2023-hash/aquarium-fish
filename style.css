@@ -517,3 +517,17 @@ nav button[data-tab="reports"],nav button[data-tab="cotizador"]{display:none!imp
 .stage5-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.stage5-kpis>div,.stage5-kpis>button{min-width:0;padding:10px;border:1px solid #e0eaec;border-radius:12px;background:#fff;text-align:left}.stage5-kpis button{font:inherit;cursor:pointer}.stage5-kpis b{display:block;font-size:15px}.stage5-kpis small{display:block;margin-top:3px;color:#687b80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stage5-rotation{display:flex;justify-content:space-between;gap:14px;margin-top:9px;padding:10px 12px;border-radius:12px;background:#f2f7f8}.stage5-rotation>div:first-child{flex:1}.stage5-rotation b{display:block}.stage5-rotation small{display:block;color:#687b80;line-height:1.45;margin-top:3px}.stage5-rotation>div:last-child{text-align:right;min-width:110px}.stage5-rotation>div:last-child b{font-size:17px}
 @media(max-width:650px){.stage5-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.stage5-rotation{display:block}.stage5-rotation>div:last-child{text-align:left;margin-top:8px}}
+
+/* Información y control de versión de Aquarium Fish */
+.app-info-panel{border:1px solid #dce8e9;background:linear-gradient(135deg,#f7fbfb,#fff)}
+.app-info-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.app-info-status{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:7px 11px;border-radius:999px;background:#e8f6ed;color:#267344;border:1px solid #cce8d5;font-size:11px;font-weight:800;white-space:nowrap}
+.app-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}
+.app-info-item{min-width:0;padding:11px 12px;border:1px solid #e1eaeb;border-radius:11px;background:#fff}
+.app-info-item span{display:block;color:#718084;font-size:11px;margin-bottom:5px}
+.app-info-item b{display:block;color:#273438;font-size:13px;overflow-wrap:anywhere}
+.app-info-changes{margin-top:13px;padding:12px;border:1px solid #e1eaeb;border-radius:11px;background:#fff}
+.app-info-changes ul{margin:8px 0 0;padding-left:20px;color:#53666b;font-size:13px;line-height:1.65}
+.app-info-foot{margin:10px 0 0;font-size:11px;line-height:1.5}
+@media(max-width:600px){.app-info-head{flex-direction:column}.app-info-status{align-self:flex-start}.app-info-grid{grid-template-columns:1fr 1fr}.app-info-item:last-child{grid-column:1/-1}}
+
