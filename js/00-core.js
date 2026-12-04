@@ -286,6 +286,12 @@ function save() {
 
 function show(tab) {
 
+  const protectedAdminScreens = ["home", "more", "inventory", "sales", "cash", "customers", "reports", "orders", "moves"];
+  if(protectedAdminScreens.includes(tab) && !window.AQ_ADMIN_UNLOCKED){
+    if(typeof window.openAdminPinGate === "function") window.openAdminPinGate(tab);
+    return;
+  }
+
   document
     .querySelectorAll(".screen")
     .forEach(screen => {

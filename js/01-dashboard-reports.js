@@ -211,14 +211,9 @@ function setupReportsUI(){
     main.appendChild(section);
   }
 
-  let navButton = nav.querySelector('button[data-tab="reports"]');
-  if(!navButton){
-    navButton = document.createElement("button");
-    navButton.type = "button";
-    navButton.dataset.tab = "reports";
-    navButton.innerHTML = `📊<span>Reportes</span>`;
-    nav.appendChild(navButton);
-  }
+  // Los reportes se acceden desde Administración, no desde la navegación comercial.
+  const navButton = nav.querySelector('button[data-tab="reports"]');
+  if(navButton) navButton.remove();
 
   renderReports();
 }

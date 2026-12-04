@@ -61,6 +61,26 @@
   </div>
 </div>
 
+<div id="adminPinGate" class="auth-gate hidden" role="dialog" aria-modal="true" aria-labelledby="adminPinTitle">
+  <div class="auth-card">
+    <div class="brand auth-brand"><img src="icon.svg" alt=""><div><strong>Aquarium Fish</strong><small>Área administrativa protegida</small></div></div>
+    <h1 id="adminPinTitle">Acceso a Administración</h1>
+    <p id="adminPinHelp" class="muted">Ingresa tu PIN para consultar la información administrativa.</p>
+    <form id="adminPinForm" autocomplete="off">
+      <label for="adminPinInput">PIN de administración</label>
+      <input id="adminPinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" minlength="4" autocomplete="new-password" required placeholder="PIN de 4 a 8 dígitos">
+      <div id="adminPinConfirmWrap" hidden>
+        <label for="adminPinConfirm">Confirmar PIN</label>
+        <input id="adminPinConfirm" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" minlength="4" autocomplete="new-password" placeholder="Repite tu PIN">
+      </div>
+      <p id="adminPinError" class="muted" role="alert" aria-live="polite" style="min-height:20px"></p>
+      <button id="adminPinSubmit" class="primary" type="submit">Ingresar</button>
+      <button type="button" class="ghost" onclick="cancelAdminAccess()">Volver al cotizador</button>
+    </form>
+    <small class="muted">El PIN se configura por dispositivo. Es una protección de acceso visual; la seguridad real de los datos depende de las reglas de Firebase.</small>
+  </div>
+</div>
+
 <header id="appHeader" class="hidden">
   <div class="brand">
     <img src="icon.svg" alt="">
@@ -439,12 +459,18 @@
 <section id="more" class="screen">
   <div class="section-head">
     <div>
-      <h1>➕ Más</h1>
-      <p class="muted">Herramientas y funciones adicionales</p>
+      <h1>🔐 Administración</h1>
+      <p class="muted">Herramientas e información interna del negocio</p>
     </div>
   </div>
 
   <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+    <button type="button" class="panel" style="text-align:left;border:0;cursor:pointer;min-height:90px;" onclick="show('home')">
+      <b style="font-size:17px;">📊 Panel de control</b><br><span class="muted">Indicadores y resumen del negocio</span>
+    </button>
+    <button type="button" class="panel" style="text-align:left;border:0;cursor:pointer;min-height:90px;" onclick="show('inventory')">
+      <b style="font-size:17px;">📦 Inventario</b><br><span class="muted">Productos, existencias y precios</span>
+    </button>
     <button type="button" class="panel" style="text-align:left;border:0;cursor:pointer;min-height:90px;" onclick="show('sales')">
       <b style="font-size:17px;">🛒 Ventas</b><br><span class="muted">Registrar y consultar ventas</span>
     </button>
@@ -524,10 +550,8 @@
 ===================================================== -->
 
 <nav aria-label="Navegación principal">
-  <button type="button" data-tab="home" class="active" aria-label="Inicio">🏠<span>Inicio</span></button>
-  <button type="button" data-tab="cotizador" aria-label="Cotizador">🧾<span>Cotizador</span></button>
-  <button type="button" data-tab="inventory" aria-label="Inventario">📦<span>Inventario</span></button>
-  <button type="button" data-tab="more" aria-label="Más opciones">☰<span>Más</span></button>
+  <button type="button" data-tab="cotizador" class="active" aria-label="Cotizador">🧾<span>Cotizar</span></button>
+  <button type="button" data-tab="more" aria-label="Administración">🔐<span>Administración</span></button>
 </nav>
 
 

@@ -8,9 +8,9 @@
 
   const APP_RELEASE = Object.freeze({
     name: "Aquarium Fish",
-    version: "1.0.2",
+    version: "1.1.0",
     date: "2026-12-04",
-    status: "Mejoras de cotizaciones y ventas",
+    status: "Modo comercial y administración protegida",
     platform: "Aplicación web progresiva (PWA)",
     changes: [
       "Código principal reorganizado en módulos para facilitar el mantenimiento.",
@@ -22,7 +22,10 @@
       "Las cotizaciones guardadas quedan visibles al entrar al cotizador.",
       "El acceso a cotizaciones queda disponible desde el panel principal.",
       "Las ventas se ordenan por fecha y hora, de la más reciente a la más antigua.",
-      "Se conserva temporalmente la ruta de Firebase para evitar interrumpir instalaciones existentes."
+      "Al iniciar sesión se abre directamente el cotizador para agilizar la atención al cliente.",
+      "El panel y los módulos administrativos solicitan un PIN configurado por dispositivo.",
+      "El acceso administrativo se mantiene desbloqueado durante la sesión actual del navegador.",
+      "No se modifican las reglas, documentos ni datos existentes de Firebase."
     ]
   });
 

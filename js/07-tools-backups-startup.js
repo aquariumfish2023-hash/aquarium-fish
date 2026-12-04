@@ -372,6 +372,93 @@ function applyMainNavigationLayout(){
 }
 
 /* =========================================================
+   ACCESO ADMINISTRATIVO CON PIN
+   PIN local por dispositivo; no modifica datos ni Firebase.
+   ========================================================= */
+let pendingAdminScreen = "more";
+
+function adminPinStorageKey(){
+  const uid = window.AQ_AUTH_USER && window.AQ_AUTH_USER.uid ? window.AQ_AUTH_USER.uid : "local";
+  return "aquarium_admin_pin_v1_" + uid;
+}
+
+async function digestAdminPin(salt, pin){
+  if(!window.crypto || !crypto.subtle || !crypto.getRandomValues) throw new Error("Este navegador no permite proteger el PIN. Abre la aplicación desde una conexión segura (HTTPS). ");
+  const bytes = new TextEncoder().encode(salt + ":" + pin);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+function openAdminPinGate(target){
+  pendingAdminScreen = target || "more";
+  const gate=document.getElementById("adminPinGate");
+  const title=document.getElementById("adminPinTitle");
+  const help=document.getElementById("adminPinHelp");
+  const confirmWrap=document.getElementById("adminPinConfirmWrap");
+  const submit=document.getElementById("adminPinSubmit");
+  const input=document.getElementById("adminPinInput");
+  const error=document.getElementById("adminPinError");
+  if(!gate) return;
+  const configured=!!localStorage.getItem(adminPinStorageKey());
+  title.textContent=configured?"Acceso a Administración":"Crear PIN de Administración";
+  help.textContent=configured?"Ingresa tu PIN para consultar la información administrativa.":"Es la primera vez que ingresas. Crea un PIN de 4 a 8 dígitos para proteger esta área en este dispositivo.";
+  confirmWrap.hidden=configured;
+  submit.textContent=configured?"Desbloquear Administración":"Guardar PIN y continuar";
+  input.value="";
+  const confirm=document.getElementById("adminPinConfirm"); if(confirm) confirm.value="";
+  error.textContent="";
+  gate.classList.remove("hidden");
+  setTimeout(()=>input.focus(),50);
+}
+
+function cancelAdminAccess(){
+  const gate=document.getElementById("adminPinGate"); if(gate) gate.classList.add("hidden");
+  if(typeof show === "function") show("cotizador");
+}
+
+function setupAdminPinGate(){
+  const form=document.getElementById("adminPinForm");
+  if(!form || form.dataset.bound) return;
+  form.dataset.bound="1";
+  form.addEventListener("submit",async function(event){
+    event.preventDefault();
+    const input=document.getElementById("adminPinInput");
+    const confirm=document.getElementById("adminPinConfirm");
+    const error=document.getElementById("adminPinError");
+    const submit=document.getElementById("adminPinSubmit");
+    const pin=input.value.trim();
+    error.textContent="";
+    if(!/^\d{4,8}$/.test(pin)){error.textContent="El PIN debe tener entre 4 y 8 dígitos.";return;}
+    submit.disabled=true;
+    try{
+      const key=adminPinStorageKey();
+      const saved=localStorage.getItem(key);
+      if(!saved){
+        if(confirm.value.trim()!==pin){error.textContent="Los PIN no coinciden. Verifica e inténtalo nuevamente.";return;}
+        const salt=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(b=>b.toString(16).padStart(2,"0")).join("");
+        const hash=await digestAdminPin(salt,pin);
+        localStorage.setItem(key,JSON.stringify({salt,hash}));
+      }else{
+        let record; try{record=JSON.parse(saved);}catch(_){throw new Error("No se pudo leer la configuración del PIN. Contacta soporte antes de restablecerla.");}
+        const hash=await digestAdminPin(record.salt,pin);
+        if(hash!==record.hash){error.textContent="PIN incorrecto. Inténtalo nuevamente.";input.value="";input.focus();return;}
+      }
+      window.AQ_ADMIN_UNLOCKED=true;
+      sessionStorage.setItem("aquarium_admin_unlocked_"+(window.AQ_AUTH_USER?.uid||"local"),"1");
+      document.getElementById("adminPinGate").classList.add("hidden");
+      show(pendingAdminScreen);
+    }catch(err){
+      console.error("Error validando PIN administrativo:",err);
+      error.textContent=err.message||"No fue posible validar el PIN.";
+    }finally{submit.disabled=false;}
+  });
+  window.openAdminPinGate=openAdminPinGate;
+  window.cancelAdminAccess=cancelAdminAccess;
+  const uid=window.AQ_AUTH_USER?.uid||"local";
+  window.AQ_ADMIN_UNLOCKED=sessionStorage.getItem("aquarium_admin_unlocked_"+uid)==="1";
+}
+
+/* =========================================================
    INICIAR APLICACIÓN
    ========================================================= */
 
@@ -389,6 +476,7 @@ function iniciarApp() {
   setupStageDUI();
 
   bindNavigation();
+  setupAdminPinGate();
 
   bindSearches();
 
@@ -396,7 +484,13 @@ function iniciarApp() {
   setTimeout(()=>{ if(typeof runSystemAudit==="function") runSystemAudit(); }, 250);
   setTimeout(maybeNotifyQuoteFollowups, 700);
 
-  show("portada");
+  show("cotizador");
+  window.addEventListener("aquarium-auth-ready",function(){
+    if(window.AQ_AUTH_USER){
+      window.AQ_ADMIN_UNLOCKED=sessionStorage.getItem("aquarium_admin_unlocked_"+window.AQ_AUTH_USER.uid)==="1";
+      show("cotizador");
+    }
+  });
 
 }
 
