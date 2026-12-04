@@ -188,3 +188,77 @@ body.portada-mode nav{display:none!important}
   #cotizador .quote-add-button{min-width:78px;padding:9px 10px}
   #cotizador .quote-line-controls{gap:7px}
 }
+
+
+/* =========================================================
+   AQUARIUM FISH 1.4.0 — EJECUTIVO OSCURO
+   Rediseño de presentación; conserva módulos y lógica.
+   ========================================================= */
+:root{
+  color-scheme:dark;
+  --af-primary:#20c5c1;--af-primary-dark:#109b9b;--af-primary-soft:rgba(32,197,193,.13);
+  --af-accent:#38d5d0;--af-bg:#071321;--af-card:#111f30;--af-text:#e8f1f8;
+  --af-muted:#91a4b8;--af-border:#26384b;--af-shadow:0 12px 32px rgba(0,0,0,.20);
+  --af-shadow-hover:0 16px 38px rgba(0,0,0,.3);--af-radius:16px;
+}
+html,body{background:#071321!important;color:#e8f1f8!important}
+body:not(.portada-mode){padding-bottom:24px}
+header{position:sticky;top:0;z-index:30;height:72px;background:#0b1929!important;color:#eaf3fa!important;border-bottom:1px solid #26384b!important;box-shadow:0 8px 28px rgba(0,0,0,.2)!important;padding-left:calc(270px + 28px)!important}
+header .brand{display:none}#authUserEmail{color:#9db0c4!important}
+#logoutBtn,#installBtn{background:#14263a!important;color:#dce9f4!important;border-color:#30465c!important}
+main{max-width:none!important;margin:0!important;padding-left:270px!important}
+.screen{padding:26px clamp(18px,2.5vw,38px)!important;min-height:calc(100vh - 72px)}
+.screen>h1,.section-head h1,.dashboard-hero h1{color:#f2f7fb!important}
+h1,h2,h3{color:#edf5fb}
+.page-kicker,.dashboard-kicker{color:#35d1cb!important}
+.page-subtitle,.muted,.dashboard-hero p{color:#91a4b8!important}
+.panel,.card,.item,.stageb-product-card,.date-group,.availability-panel,#cotizador details{background:#111f30!important;border:1px solid #26384b!important;color:#e8f1f8!important;box-shadow:0 10px 28px rgba(0,0,0,.16)!important}
+.panel{padding:20px!important}.card{padding:18px!important}
+.dash-main-card{background:linear-gradient(140deg,#123b48,#14263a)!important;border-color:#21616b!important}
+.dashboard-kpis .card b{color:#f2f7fb!important}
+.dashboard-date,.dashboard-period-card,.date-group-head{background:#14263a!important;color:#b9c9d8!important;border-color:#26384b!important}
+.primary,.quote-send-button{background:linear-gradient(135deg,#18bdb9,#087f91)!important;border:1px solid #22c9c4!important;color:#041a25!important;box-shadow:0 7px 18px rgba(20,190,187,.16)!important}
+.ghost,.data-actions button,.form-actions button,.quote-row button,.stageb-product-actions button,.stageb-sale-side button,.quick-actions-grid button{background:#172a3e!important;color:#d8e6f2!important;border:1px solid #30465c!important}
+.search,input,select,textarea{background:#0b1929!important;color:#e8f1f8!important;border:1px solid #30465c!important;box-shadow:none!important}
+.search::placeholder,input::placeholder,textarea::placeholder{color:#71869c!important}
+label{color:#bdcbd9!important}
+.empty{background:#0e1c2c!important;border-color:#3a526b!important;color:#9db0c4!important}
+.badge,.stageb-status{background:rgba(32,197,193,.14)!important;color:#5ce0d9!important}
+#cotizador .quote-row{border-bottom-color:#26384b!important}
+#cotizador .quote-row>div:first-child b,#cotizador .quote-product-info>b{color:#edf6fc!important}
+#cotizador details>summary{color:#cce0ee!important}
+#cotizador .quote-chip{background:#172a3e!important;border-color:#30465c!important;color:#c5d5e4!important}
+#cotizador .quote-chip.active{background:rgba(32,197,193,.16)!important;border-color:#20bdb8!important;color:#5ce0d9!important}
+#cotizador .quote-product-list,#cotizador .quote-product-row{border-color:#26384b!important}
+#cotizador .quote-product-meta strong{color:#4bd6d0!important}
+#cotizador .quote-product-meta .in-stock{background:#123b32!important;color:#72e0ad!important}
+#cotizador .quote-product-meta .out-stock{background:#49301f!important;color:#ffc18b!important}
+#cotizador .quote-qty-control button{background:#172a3e!important;color:#5ce0d9!important;border-color:#30465c!important}
+#cotizador .quote-discount-presets button{background:#123b42!important;color:#5ce0d9!important;border-color:#23666a!important}
+.modal{background:rgba(1,8,16,.78)!important}.modal-box,.auth-card{background:#111f30!important;color:#e8f1f8!important;border:1px solid #30465c!important}
+.modal-head button{background:#1a2d42!important;color:#dce9f4!important;border-color:#30465c!important}
+.auth-gate{background:linear-gradient(145deg,#071321,#102b3d)!important}
+.auth-card .auth-brand strong{color:#45d4ce!important}
+nav.executive-sidebar{position:fixed!important;left:0!important;top:0!important;bottom:0!important;transform:none!important;width:250px!important;max-width:250px!important;height:100vh!important;min-height:100vh!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:7px!important;padding:22px 14px!important;border:0!important;border-right:1px solid #26384b!important;border-radius:0!important;background:#0b1929!important;box-shadow:10px 0 35px rgba(0,0,0,.16)!important;backdrop-filter:none!important;z-index:50!important;overflow-y:auto}
+.sidebar-brand{display:flex;align-items:center;gap:11px;padding:4px 9px 24px;border-bottom:1px solid #26384b;margin-bottom:12px}
+.sidebar-brand img{width:39px;height:39px;border-radius:12px}.sidebar-brand strong,.sidebar-brand small{display:block}.sidebar-brand strong{font-size:13px;letter-spacing:.08em;color:#f1f7fb}.sidebar-brand small{font-size:9px;letter-spacing:.16em;color:#7f96ad;margin-top:4px}
+.sidebar-caption{font-size:9px;font-weight:850;letter-spacing:.16em;color:#71869c;padding:8px 12px 4px}.sidebar-admin-caption{margin-top:10px}
+nav.executive-sidebar button{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:13px!important;min-height:45px!important;padding:0 13px!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;color:#9db0c4!important;font-size:17px!important;text-align:left!important;line-height:1!important}
+nav.executive-sidebar button span{font-size:12px!important;font-weight:650!important;color:inherit!important;margin:0!important}
+nav.executive-sidebar button:hover{background:#14263a!important;color:#e8f1f8!important}
+nav.executive-sidebar button.active{background:linear-gradient(90deg,rgba(32,197,193,.18),rgba(32,197,193,.06))!important;color:#4fe0d9!important;border-color:rgba(32,197,193,.18)!important}
+nav.executive-sidebar button.active:before{display:none!important}
+.sidebar-footer{margin-top:auto;padding:17px 10px 4px;border-top:1px solid #26384b;color:#7f96ad;font-size:11px;display:flex;align-items:center;gap:9px}.sidebar-status-dot{width:7px;height:7px;background:#34d399;border-radius:50%;box-shadow:0 0 10px #34d399}
+body.portada-mode nav{display:none!important}body.portada-mode main{padding-left:0!important}body.portada-mode header{padding-left:20px!important}
+@media(max-width:850px){
+ body:not(.portada-mode){padding-bottom:88px}
+ header{padding:0 14px!important;height:64px}
+ header .brand{display:flex}header .brand img{width:34px;height:34px}header .brand strong{color:#4bd6d0!important}
+ main{padding-left:0!important}.screen{padding:18px 14px!important;min-height:calc(100vh - 64px)}
+ nav.executive-sidebar{top:auto!important;left:10px!important;right:10px!important;bottom:8px!important;width:auto!important;max-width:none!important;height:70px!important;min-height:70px!important;flex-direction:row!important;align-items:center!important;justify-content:space-around!important;gap:3px!important;padding:5px 6px calc(5px + env(safe-area-inset-bottom))!important;border:1px solid #30465c!important;border-radius:17px!important;background:rgba(11,25,41,.97)!important;box-shadow:0 10px 35px rgba(0,0,0,.45)!important;overflow-x:auto!important;overflow-y:hidden!important}
+ .sidebar-brand,.sidebar-caption,.sidebar-footer{display:none!important}
+ nav.executive-sidebar button{flex:1 0 66px!important;min-width:60px!important;min-height:55px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:4px!important;padding:5px 3px!important;font-size:18px!important}
+ nav.executive-sidebar button span{font-size:9px!important;white-space:nowrap!important}
+ .sidebar-admin-caption{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
