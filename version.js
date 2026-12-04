@@ -8,15 +8,17 @@
 
   const APP_RELEASE = Object.freeze({
     name: "Aquarium Fish",
-    version: "1.0.0",
+    version: "1.0.1",
     date: "2026-12-04",
-    status: "Estable",
+    status: "Mantenimiento de seguridad",
     platform: "Aplicación web progresiva (PWA)",
     changes: [
       "Código principal reorganizado en módulos para facilitar el mantenimiento.",
       "Jarvis y sus componentes retirados.",
       "Se conserva la información, las ventas, el inventario y la sincronización entre dispositivos.",
-      "Preparada la identificación de versiones para futuras actualizaciones."
+      "Corrección de escape HTML en notas y referencias de cotizaciones.",
+      "Identificadores de venta con sufijo único para reducir colisiones entre dispositivos.",
+      "Se conserva temporalmente la ruta de Firebase para evitar interrumpir instalaciones existentes."
     ]
   });
 

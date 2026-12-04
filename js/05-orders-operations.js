@@ -1334,6 +1334,35 @@ function cancelSaleEntry(){
   closeModal();
 }
 
+/* Genera un consecutivo legible con sufijo aleatorio para evitar
+   colisiones cuando dos dispositivos crean ventas casi al mismo tiempo. */
+function generateUniqueSaleId(){
+  const sales = Array.isArray(db.sales) ? db.sales : [];
+  const used = new Set(sales.map(sale => String(sale && sale.id || "")));
+  const maxNumber = sales.reduce((max, sale) => {
+    const match = String(sale && sale.id || "").match(/^V-(\d+)/i);
+    return match ? Math.max(max, Number(match[1]) || 0) : max;
+  }, 0);
+
+  let suffix = "";
+  if(window.crypto && typeof window.crypto.randomUUID === "function"){
+    suffix = window.crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase();
+  }else if(window.crypto && typeof window.crypto.getRandomValues === "function"){
+    const bytes = new Uint8Array(4);
+    window.crypto.getRandomValues(bytes);
+    suffix = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
+  }else{
+    suffix = Math.random().toString(36).slice(2, 10).toUpperCase();
+  }
+
+  let candidate = `V-${String(maxNumber + 1).padStart(4, "0")}-${suffix}`;
+  while(used.has(candidate)){
+    suffix = Math.random().toString(36).slice(2, 10).toUpperCase();
+    candidate = `V-${String(maxNumber + 1).padStart(4, "0")}-${suffix}`;
+  }
+  return candidate;
+}
+
 function openSale(quotePayload = null) {
 
   modal(
@@ -1728,7 +1757,7 @@ function openSale(quotePayload = null) {
 
 
       const newSale = {
-        id:`V-${String(db.sales.length + 1).padStart(4,"0")}`,
+        id:generateUniqueSaleId(),
         date:now(),
         client:form.client.value,
         items,

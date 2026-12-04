@@ -532,8 +532,8 @@ function viewQuote(quoteId){
           <div style="font-size:1.15em;margin-top:6px">Total: <strong>$${total.toLocaleString("es-CO")}</strong></div>
         </div>
 
-        ${q.note ? `<div style="margin-top:14px"><strong>Nota:</strong><br>${String(q.note)}</div>` : ""}
-        ${q.convertedSaleId ? `<p style="margin-top:14px"><strong>Venta asociada:</strong> ${q.convertedSaleId}</p>` : ""}
+        ${q.note ? `<div style="margin-top:14px"><strong>Nota:</strong><br>${esc(q.note)}</div>` : ""}
+        ${q.convertedSaleId ? `<p style="margin-top:14px"><strong>Venta asociada:</strong> ${esc(q.convertedSaleId)}</p>` : ""}
       </div>
 
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:18px">
