@@ -153,3 +153,38 @@ body.portada-mode nav{display:none!important}
   .stageb-product-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Cotizador Premium — atención rápida al cliente */
+#cotizador .quote-category-shortcuts{display:flex;gap:7px;overflow-x:auto;padding:2px 0 9px;scrollbar-width:thin}
+#cotizador .quote-chip{flex:0 0 auto;border:1px solid var(--af-border);background:#fff;color:#466166;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:750}
+#cotizador .quote-chip.active{background:#e5f6f4;border-color:#83c9c3;color:#087f86}
+#cotizador .quote-results-label{font-size:11px;margin:0 0 3px}
+#cotizador .quote-product-list{border-top:1px solid #edf2f3}
+#cotizador .quote-product-row{border-bottom:1px solid #edf2f3}
+#cotizador .quote-product-info>b{display:block;color:#18383c;font-size:14px;line-height:1.3}
+#cotizador .quote-product-info .muted{font-size:11px;margin-top:3px}
+#cotizador .quote-product-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:5px}
+#cotizador .quote-product-meta strong{color:#087f86;font-size:14px}
+#cotizador .quote-product-meta span{font-size:10px;font-weight:750;border-radius:999px;padding:4px 7px}
+#cotizador .quote-product-meta .in-stock{background:#e9f8ef;color:#187344}
+#cotizador .quote-product-meta .out-stock{background:#fff2e8;color:#a54c12}
+#cotizador .quote-add-button{white-space:nowrap;min-width:92px}
+#cotizador .quote-line-controls{display:flex;align-items:end;gap:9px;flex-wrap:wrap}
+#cotizador .quote-qty-control{display:flex;align-items:center;gap:4px}
+#cotizador .quote-qty-control button{width:34px;height:38px;padding:0;border:1px solid var(--af-border);background:#f6fbfb;border-radius:9px;font-size:19px;font-weight:800;color:#087f86}
+#cotizador .quote-qty-control input{width:58px;margin:0;text-align:center;padding:8px 4px}
+#cotizador .quote-unit-price{display:block;min-width:120px;font-size:10px;color:var(--af-muted)}
+#cotizador .quote-unit-price input{display:block;margin:3px 0 0;padding:8px 9px;font-size:13px}
+#cotizador .quote-discount-tools{display:grid;grid-template-columns:minmax(130px,1fr) auto;gap:10px;align-items:end}
+#cotizador .quote-discount-presets{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding-bottom:10px}
+#cotizador .quote-discount-presets span{font-size:11px}
+#cotizador .quote-discount-presets button{border:1px solid #b9dfdc;background:#f0faf9;color:#087f86;border-radius:9px;padding:8px 10px;font-weight:800}
+#cotizador .quote-send-button{background:linear-gradient(135deg,#087f86,#12a6a5)}
+@media(max-width:699px){
+  #cotizador .quote-discount-tools{grid-template-columns:1fr;gap:2px}
+  #cotizador .quote-discount-presets{padding-bottom:0}
+  #cotizador .quote-product-row{align-items:center}
+  #cotizador .quote-add-button{min-width:78px;padding:9px 10px}
+  #cotizador .quote-line-controls{gap:7px}
+}

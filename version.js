@@ -8,9 +8,9 @@
 
   const APP_RELEASE = Object.freeze({
     name: "Aquarium Fish",
-    version: "1.2.0",
+    version: "1.3.0",
     date: "2026-12-04",
-    status: "Premium Edition — rediseño visual integral",
+    status: "Cotizador Premium — atención comercial optimizada",
     platform: "Aplicación web progresiva (PWA)",
     changes: [
       "Código principal reorganizado en módulos para facilitar el mantenimiento.",
@@ -28,7 +28,13 @@
       "No se modifican las reglas, documentos ni datos existentes de Firebase.",
       "Nueva identidad visual Premium: blanco, turquesa, tarjetas refinadas y navegación consistente.",
       "Mejoras de legibilidad, jerarquía visual, formularios, botones, listas y ventanas modales.",
-      "Diseño adaptable para PC, tablet y celular; se conserva la lógica y las funciones existentes."
+      "Diseño adaptable para PC, tablet y celular; se conserva la lógica y las funciones existentes.",
+      "Cotizador mejorado: búsqueda por nombre, categoría y referencia de producto.",
+      "Accesos rápidos por categoría y conteo de resultados para localizar productos con menos pasos.",
+      "Disponibilidad de inventario visible en el cotizador sin mostrar costos internos.",
+      "Controles rápidos para aumentar o disminuir cantidades.",
+      "Descuentos porcentuales rápidos y actualización del total sin perder el foco del campo.",
+      "Acción para guardar la cotización y preparar su envío por WhatsApp."
     ]
   });
 

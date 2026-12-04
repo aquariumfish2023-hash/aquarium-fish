@@ -953,6 +953,31 @@ function maybeNotifyQuoteFollowups(){
   }catch(e){ console.warn('Aviso de cotizaciones:',e); }
 }
 
+function stepQuoteItem(key, delta){
+  const item=quoteItems.find(i=>i.key===String(key));
+  if(!item) return;
+  item.qty=Math.max(1,(Number(item.qty)||1)+(Number(delta)||0));
+  renderCotizador();
+}
+
+function applyQuoteDiscountPercent(percent){
+  const p=Math.min(100,Math.max(0,Number(percent)||0));
+  quoteDiscount=Math.round(quoteSubtotal()*p/100);
+  renderCotizador();
+}
+
+function saveQuoteAndShareWhatsApp(){
+  if(!quoteItems.length){ alert("Agrega al menos un producto a la cotización."); return; }
+  saveQuote();
+  shareQuoteWhatsApp();
+}
+
+function quoteProductAvailability(product){
+  if(!product || product.stock===undefined || product.stock===null || product.stock==="") return "";
+  const stock=Math.max(0,Number(product.stock)||0);
+  return stock>0 ? `Disponible: ${stock}` : "Agotado · consultar disponibilidad";
+}
+
 function renderCotizador(){
   const section = document.getElementById("cotizador");
   if(!section) return;
@@ -965,7 +990,9 @@ function renderCotizador(){
       const category = String(product.category || "").trim();
       if(quoteCategory !== "Todas" && category !== quoteCategory) return false;
       if(!q) return true;
-      return `${product.name || ""} ${category}`.toLowerCase().includes(q);
+      const searchable=[product.name,category,product.code,product.sku,product.barcode,product.reference,product.ref]
+        .map(value=>String(value||"")).join(" ").toLowerCase();
+      return searchable.includes(q);
     })
     .sort((a,b) => String(a.product.name || "").localeCompare(String(b.product.name || ""),"es"));
 
@@ -1009,7 +1036,7 @@ function renderCotizador(){
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px;">
         <div>
           <h2 style="margin:0;">🛒 Productos</h2>
-          <div class="muted">Busca y toca <b>Agregar</b>. El stock no se modifica.</div>
+          <div class="muted">Busca por nombre o referencia. Agrega productos sin salir de la cotización.</div>
         </div>
         <span class="badge">${quoteItems.length} ${quoteItems.length === 1 ? "producto" : "productos"}</span>
       </div>
@@ -1021,23 +1048,31 @@ function renderCotizador(){
         </select>
       </div>
 
-      <div class="list" style="max-height:250px;overflow:auto;">
-        ${products.length ? products.map(({product,index}) => `
-          <div class="item" style="align-items:center;gap:8px;padding:8px 0;">
-            <div style="flex:1;min-width:0;">
+      <div class="quote-category-shortcuts" aria-label="Categorías rápidas">
+        ${categories.slice(0,7).map(category=>`<button type="button" class="quote-chip ${category===quoteCategory?"active":""}" onclick="quoteCategory='${esc(category).replace(/'/g,"\\'")}';renderCotizador()">${esc(category)}</button>`).join("")}
+      </div>
+      <div class="quote-results-label muted">${products.length} ${products.length===1?"producto encontrado":"productos encontrados"}</div>
+      <div class="list quote-product-list" style="max-height:310px;overflow:auto;">
+        ${products.length ? products.map(({product,index}) => {
+          const availability=quoteProductAvailability(product);
+          const already=quoteItems.find(item=>Number(item.productIndex)===index);
+          return `
+          <div class="item quote-product-row" style="align-items:center;gap:10px;padding:10px 0;">
+            <div class="quote-product-info" style="flex:1;min-width:0;">
               <b>${esc(product.name || "Producto")}</b>
-              <div class="muted">${esc(product.category || "Sin categoría")} · ${money(product.price)}</div>
+              <div class="muted">${esc(product.category || "Sin categoría")}${product.code||product.sku||product.reference?` · Ref. ${esc(product.code||product.sku||product.reference)}`:""}</div>
+              <div class="quote-product-meta"><strong>${money(product.price)}</strong>${availability?`<span class="${Number(product.stock)>0?"in-stock":"out-stock"}">${esc(availability)}</span>`:""}</div>
             </div>
-            <button type="button" class="primary" onclick="addQuoteItem(${index})">+ Agregar</button>
-          </div>
-        `).join("") : `<div class="empty">No hay productos que coincidan.</div>`}
+            <button type="button" class="primary quote-add-button" onclick="addQuoteItem(${index})">${already?`+ ${already.qty}`:"+ Agregar"}</button>
+          </div>`;
+        }).join("") : `<div class="empty">No hay productos que coincidan. Prueba con otra palabra o categoría.</div>`}
       </div>
     </div>
 
     <div class="panel" style="padding:12px;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
         <h2 style="margin:0;">📋 Cotización</h2>
-        <strong>${money(quoteTotal())}</strong>
+        <strong id="quoteLiveTotal">${money(quoteTotal())}</strong>
       </div>
 
       ${quoteItems.length ? quoteItems.map(item => {
@@ -1046,9 +1081,15 @@ function renderCotizador(){
           <div class="item" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;">
             <div style="min-width:0;">
               <b>${esc(item.name)}</b>
-              <div style="display:grid;grid-template-columns:72px minmax(100px,150px);gap:6px;margin-top:5px;">
-                <input class="search" type="number" min="1" step="1" value="${+item.qty || 1}" aria-label="Cantidad" onchange="updateQuoteItem('${esc(item.key)}','qty',this.value)">
-                <input class="search" type="number" min="0" step="1" value="${+item.unitPrice || 0}" aria-label="Precio unitario" onchange="updateQuoteItem('${esc(item.key)}','unitPrice',this.value)">
+              <div class="quote-line-controls" style="margin-top:6px;">
+                <div class="quote-qty-control">
+                  <button type="button" aria-label="Disminuir cantidad" onclick="stepQuoteItem('${esc(item.key)}',-1)">−</button>
+                  <input class="search" type="number" min="1" step="1" value="${+item.qty || 1}" aria-label="Cantidad" onchange="updateQuoteItem('${esc(item.key)}','qty',this.value)">
+                  <button type="button" aria-label="Aumentar cantidad" onclick="stepQuoteItem('${esc(item.key)}',1)">+</button>
+                </div>
+                <label class="quote-unit-price">Precio unitario
+                  <input class="search" type="number" min="0" step="1" value="${+item.unitPrice || 0}" aria-label="Precio unitario" onchange="updateQuoteItem('${esc(item.key)}','unitPrice',this.value)">
+                </label>
               </div>
             </div>
             <div style="text-align:right;white-space:nowrap;">
@@ -1062,19 +1103,22 @@ function renderCotizador(){
         <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;">
           <span class="muted">Subtotal</span><strong>${money(quoteSubtotal())}</strong>
         </div>
-        ${quoteDiscountAmount() > 0 ? `<div style="display:flex;justify-content:space-between;gap:10px;margin-top:4px;"><span class="muted">Descuento</span><strong>-${money(quoteDiscountAmount())}</strong></div>` : ""}
+        <div id="quoteLiveDiscount" class="muted" style="text-align:right;margin-top:4px;">${quoteDiscountAmount() > 0 ? `Descuento: -${money(quoteDiscountAmount())}` : ""}</div>
         <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:6px;font-size:1.25rem;">
-          <b>Total</b><strong>${money(quoteTotal())}</strong>
+          <b>Total</b><strong id="quoteLiveTotalBottom">${money(quoteTotal())}</strong>
         </div>
       </div>
 
       <details ${hasExtra ? "open" : ""} style="margin-top:10px;">
         <summary style="cursor:pointer;font-weight:700;padding:7px 0;">⚙️ Más opciones ${hasExtra ? "· configuradas" : ""}</summary>
         <div style="display:grid;gap:8px;padding-top:8px;">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <label>Descuento
+          <div class="quote-discount-tools">
+            <label>Descuento en valor
               <input id="quoteDiscount" class="search" type="number" min="0" step="1" placeholder="0" value="${quoteDiscount || 0}" style="width:100%;box-sizing:border-box;">
             </label>
+            <div class="quote-discount-presets"><span class="muted">Aplicar:</span><button type="button" onclick="applyQuoteDiscountPercent(5)">5%</button><button type="button" onclick="applyQuoteDiscountPercent(10)">10%</button><button type="button" onclick="applyQuoteDiscountPercent(15)">15%</button></div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
             <label>Seguimiento
               <input id="quoteFollowupDate" class="search" type="date" value="${esc(quoteFollowupDate)}" style="width:100%;box-sizing:border-box;">
             </label>
@@ -1091,8 +1135,8 @@ function renderCotizador(){
 
       <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;">
         <button type="button" class="primary" onclick="saveQuote()">${quoteEditingId ? "💾 Guardar cambios" : "💾 Guardar cotización"}</button>
-        <button type="button" onclick="copyQuote()">📋 Copiar</button>
-        <button type="button" class="primary" onclick="shareQuoteWhatsApp()">📲 WhatsApp</button>
+        <button type="button" onclick="copyQuote()">📋 Copiar texto</button>
+        <button type="button" class="primary quote-send-button" onclick="saveQuoteAndShareWhatsApp()">📲 Guardar y enviar</button>
         <button type="button" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">📂 Ver guardadas</button>
       </div>
       <div class="muted" style="margin-top:8px;text-align:center;">Los precios y la ganancia interna no se muestran al cliente.</div>
@@ -1180,7 +1224,15 @@ function renderCotizador(){
   const followupNote = document.getElementById("quoteFollowupNote");
   if(followupNote) followupNote.oninput = function(){ quoteFollowupNote = this.value; };
   const discount = document.getElementById("quoteDiscount");
-  if(discount) discount.oninput = function(){ quoteDiscount = Math.max(0, Number(this.value) || 0); renderCotizador(); };
+  if(discount) discount.oninput = function(){
+    quoteDiscount = Math.max(0, Number(this.value) || 0);
+    const total=document.getElementById("quoteLiveTotal");
+    const totalBottom=document.getElementById("quoteLiveTotalBottom");
+    const discountLine=document.getElementById("quoteLiveDiscount");
+    if(total) total.textContent=money(quoteTotal());
+    if(totalBottom) totalBottom.textContent=money(quoteTotal());
+    if(discountLine){ discountLine.textContent=quoteDiscountAmount()>0?`Descuento: -${money(quoteDiscountAmount())}`:""; }
+  };
   const search = document.getElementById("quoteSearch");
   if(search){
     search.oninput = function(){
