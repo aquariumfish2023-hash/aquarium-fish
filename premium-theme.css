@@ -262,3 +262,75 @@ body.portada-mode nav{display:none!important}body.portada-mode main{padding-left
  .sidebar-admin-caption{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+/* =========================================================
+   AQUARIUM FISH 1.4.1 — AJUSTES DE CONTRASTE Y LEGIBILIDAD
+   Solo presentación: no modifica lógica, datos ni Firebase.
+   ========================================================= */
+.stage5-inventory-panel{
+  background:linear-gradient(145deg,#12263a,#0e1d2d)!important;
+  border:1px solid #2a4258!important;
+  color:#e8f1f8!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.18)!important;
+}
+.stage5-head b{color:#edf6fc!important}
+.stage5-head small{color:#a8bacb!important}
+.stage5-kpis>div,.stage5-kpis>button{
+  background:#172a3e!important;
+  border:1px solid #30465c!important;
+  color:#e8f1f8!important;
+}
+.stage5-kpis>button:hover{
+  background:#1c354b!important;
+  border-color:#20bdb8!important;
+}
+.stage5-kpis b{color:#f3f8fc!important}
+.stage5-kpis small{color:#a8bacb!important}
+.stage5-rotation{
+  background:#0b1929!important;
+  border:1px solid #26384b!important;
+  color:#e8f1f8!important;
+}
+.stage5-rotation b{color:#eaf4fb!important}
+.stage5-rotation small{color:#a8bacb!important}
+
+/* Tarjetas de producto: evitar texto oscuro sobre superficies oscuras */
+.stageb-product-title-row b{color:#edf6fc!important}
+.stageb-product-title-row small{color:#9fb2c5!important}
+.stageb-product-main{color:#e8f1f8!important}
+.stageb-product-metrics span{
+  background:#0c1b2b!important;
+  border:1px solid #263b50!important;
+}
+.stageb-product-metrics small{color:#9fb2c5!important}
+.stageb-product-metrics b{color:#f0f6fb!important}
+.stageb-product-actions{background:#0e1c2c!important;border-top:1px solid #26384b!important}
+
+/* Barra de resumen y filtros del inventario */
+.stageb-inventory-summary{
+  background:#14263a!important;
+  border-color:#30465c!important;
+  color:#c1d0de!important;
+}
+.stageb-inventory-summary b{color:#f2f7fb!important}
+.stageb-inventory-summary span+span{border-left-color:#30465c!important}
+.stageb-filter-group label{color:#b9c9d8!important}
+.stageb-toolbar,.stageb-search-wrap{color:#e8f1f8!important}
+.stageb-select{background:#0b1929!important;color:#e8f1f8!important;border-color:#30465c!important}
+
+/* Panel de disponibilidad y vistas auxiliares */
+.availability-panel,.availability-preview{
+  background:#111f30!important;
+  border-color:#30465c!important;
+  color:#e8f1f8!important;
+}
+.availability-item{border-bottom-color:#26384b!important}
+.availability-note{color:#a8bacb!important}
+.availability-preview h3{color:#edf6fc!important}
+@media(max-width:650px){
+  .stage5-inventory-panel{padding:12px!important}
+  .stage5-kpis{gap:7px}
+  .stage5-kpis>div,.stage5-kpis>button{padding:9px}
+  .stage5-kpis b{font-size:14px}
+}

@@ -8,9 +8,9 @@
 
   const APP_RELEASE = Object.freeze({
     name: "Aquarium Fish",
-    version: "1.4.0",
+    version: "1.4.1",
     date: "2026-12-04",
-    status: "Ejecutivo Oscuro — rediseño visual integral",
+    status: "Ejecutivo Oscuro — ajustes de contraste y legibilidad",
     platform: "Aplicación web progresiva (PWA)",
     changes: [
       "Código principal reorganizado en módulos para facilitar el mantenimiento.",
@@ -36,7 +36,8 @@
       "Disponibilidad de inventario visible en el cotizador sin mostrar costos internos.",
       "Controles rápidos para aumentar o disminuir cantidades.",
       "Descuentos porcentuales rápidos y actualización del total sin perder el foco del campo.",
-      "Acción para guardar la cotización y preparar su envío por WhatsApp."
+      "Acción para guardar la cotización y preparar su envío por WhatsApp.",
+      "Ajustes de contraste en el panel inteligente, indicadores y tarjetas del inventario."
     ]
   });
 
